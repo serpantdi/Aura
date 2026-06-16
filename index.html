@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURA Streetwear | Premium E-Commerce Template</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navigation Navbar -->
+    <header class="navbar">
+        <div class="shop-container nav-flex">
+            <a href="#" class="logo">AURA // Studio</a>
+            
+            <!-- Dynamic Search Bar -->
+            <div class="search-wrapper">
+                <input type="text" id="search-input" placeholder="Search collection...">
+            </div>
+
+            <!-- Cart Trigger Widget -->
+            <button id="cart-trigger" class="cart-btn">
+                Cart (<span id="cart-count">0</span>)
+            </button>
+        </div>
+    </header>
+
+    <!-- Collection Control Center (Filters) -->
+    <section class="controls-section">
+        <div class="shop-container control-flex">
+            <div class="filter-group" id="filter-buttons">
+                <button class="filter-chip active" data-category="all">All Release</button>
+                <button class="filter-chip" data-category="outerwear">Outerwear</button>
+                <button class="filter-chip" data-category="footwear">Footwear</button>
+                <button class="filter-chip" data-category="accessories">Accessories</button>
+            </div>
+            <div class="sort-group">
+                <select id="sort-select">
+                    <option value="default">Sort Options</option>
+                    <option value="low-high">Price: Low to High</option>
+                    <option value="high-low">Price: High to Low</option>
+                </select>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Catalog Grid Area -->
+    <main class="catalog-section">
+        <div class="shop-container">
+            <div id="product-grid" class="product-grid">
+                <!-- JavaScript handles rendering cards dynamically here -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Sliding Side-Drawer Shopping Cart -->
+    <div id="cart-drawer" class="cart-drawer">
+        <div class="drawer-overlay" id="drawer-overlay"></div>
+        <div class="drawer-content">
+            <div class="drawer-header">
+                <h2>Your Cart</h2>
+                <button id="drawer-close" class="close-btn">&times;</button>
+            </div>
+            
+            <!-- Target container for cart list item components -->
+            <div id="cart-items-container" class="cart-items-container">
+                <!-- Rendered dynamically by script -->
+            </div>
+
+            <div class="drawer-footer">
+                <div class="summary-line">
+                    <span>Subtotal:</span>
+                    <span id="cart-subtotal">$0.00</span>
+                </div>
+                <p class="shipping-notice">Taxes and shipping calculated at checkout panel.</p>
+                <button class="checkout-btn" onclick="alert('Checkout workflow integration demo active!')">Proceed to Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script Attachment -->
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,363 @@
+/* --- Core Styling & Global Theme Configuration --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Space Grotesk', sans-serif;
+    background-color: #fafafa;
+    color: #000000;
+    overflow-x: hidden;
+}
+
+.shop-container {
+    max-width: 1340px;
+    margin: 0 auto;
+    padding: 0 32px;
+}
+
+/* --- Header & Navigation Layouts --- */
+.navbar {
+    background-color: #ffffff;
+    border-bottom: 1px solid #e5e5e5;
+    padding: 20px 0;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+}
+
+.nav-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-weight: 700;
+    font-size: 1.5rem;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: #000000;
+    letter-spacing: -0.05em;
+}
+
+.search-wrapper input {
+    padding: 10px 20px;
+    border: 1px solid #e5e5e5;
+    border-radius: 4px;
+    width: 280px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.search-wrapper input:focus {
+    border-color: #000000;
+}
+
+.cart-btn {
+    background: #000000;
+    color: #ffffff;
+    border: none;
+    padding: 12px 24px;
+    font-family: inherit;
+    font-weight: 500;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: opacity 0.2s;
+}
+
+.cart-btn:hover {
+    opacity: 0.85;
+}
+
+/* --- Filter & Sorting Layout controls --- */
+.controls-section {
+    padding: 40px 0 20px 0;
+}
+
+.control-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.filter-chip {
+    background: transparent;
+    border: 1px solid #e5e5e5;
+    padding: 8px 18px;
+    margin-right: 8px;
+    font-family: inherit;
+    cursor: pointer;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+}
+
+.filter-chip:hover, .filter-chip.active {
+    background: #000000;
+    color: #ffffff;
+    border-color: #000000;
+}
+
+#sort-select {
+    padding: 8px 16px;
+    border: 1px solid #e5e5e5;
+    background: #ffffff;
+    font-family: inherit;
+    border-radius: 4px;
+    outline: none;
+}
+
+/* --- Responsive Production Catalog Grid --- */
+.catalog-section {
+    padding: 20px 0 80px 0;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 40px 24px;
+}
+
+.product-card {
+    background: #ffffff;
+    border: 1px solid #e5e5e5;
+    border-radius: 4px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+.image-container {
+    background: #f4f4f4;
+    height: 340px;
+    overflow: hidden;
+}
+
+.image-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.product-card:hover .image-container img {
+    transform: scale(1.05);
+}
+
+.product-details {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.product-category {
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    color: #767676;
+    letter-spacing: 0.05em;
+    margin-bottom: 4px;
+}
+
+.product-title {
+    font-size: 1.1rem;
+    font-weight: 500;
+    margin-bottom: 8px;
+}
+
+.product-price {
+    font-weight: 700;
+    font-size: 1.15rem;
+    margin-bottom: 16px;
+}
+
+.add-to-cart-btn {
+    margin-top: auto;
+    background: transparent;
+    border: 1px solid #000000;
+    color: #000000;
+    padding: 12px;
+    font-family: inherit;
+    font-weight: 500;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: all 0.2s;
+}
+
+.add-to-cart-btn:hover {
+    background: #000000;
+    color: #ffffff;
+}
+
+/* --- Sliding Shopping Cart Canvas Drawer Layout --- */
+.cart-drawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 100;
+    visibility: hidden;
+    transition: visibility 0.3s;
+}
+
+.cart-drawer.open {
+    visibility: visible;
+}
+
+.drawer-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.cart-drawer.open .drawer-overlay {
+    opacity: 1;
+}
+
+.drawer-content {
+    position: absolute;
+    top: 0;
+    right: -440px;
+    width: 100%;
+    max-width: 440px;
+    height: 100%;
+    background: #ffffff;
+    box-shadow: -10px 0 30px rgba(0,0,0,0.05);
+    display: flex;
+    flex-direction: column;
+    transition: right 0.3s ease-in-out;
+}
+
+.cart-drawer.open .drawer-content {
+    right: 0;
+}
+
+.drawer-header {
+    padding: 24px;
+    border-bottom: 1px solid #e5e5e5;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    font-size: 2rem;
+    cursor: pointer;
+}
+
+.cart-items-container {
+    flex-grow: 1;
+    overflow-y: auto;
+    padding: 24px;
+}
+
+/* --- Embedded Dynamic Cart Row Line Items --- */
+.cart-item {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #f4f4f4;
+}
+
+.cart-item-img {
+    width: 70px;
+    height: 90px;
+    object-fit: cover;
+    background: #f4f4f4;
+    border-radius: 4px;
+}
+
+.cart-item-info {
+    flex-grow: 1;
+}
+
+.cart-item-title {
+    font-size: 0.95rem;
+    font-weight: 500;
+    margin-bottom: 4px;
+}
+
+.cart-item-price {
+    font-weight: 700;
+    font-size: 0.95rem;
+    margin-bottom: 12px;
+}
+
+.quantity-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.qty-btn {
+    background: none;
+    border: 1px solid #e5e5e5;
+    width: 24px;
+    height: 24px;
+    cursor: pointer;
+    font-family: inherit;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 2px;
+}
+
+.drawer-footer {
+    padding: 24px;
+    border-top: 1px solid #e5e5e5;
+    background: #fafafa;
+}
+
+.summary-line {
+    display: flex;
+    justify-content: space-between;
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.shipping-notice {
+    font-size: 0.8rem;
+    color: #767676;
+    margin-bottom: 16px;
+}
+
+.checkout-btn {
+    width: 100%;
+    background: #000000;
+    color: #ffffff;
+    border: none;
+    padding: 16px;
+    font-family: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+/* --- Mobile View Adjustments --- */
+@media (max-width: 680px) {
+    .control-flex {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .search-wrapper input {
+        width: 100%;
+    }
+}
